@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 //import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.infinity.app.dto.RegionDto;
 import com.infinity.app.model.Region;
 import com.infinity.app.service.RegionService;
 
@@ -36,9 +37,10 @@ public class RegionController {
     }*/
     
     @PostMapping
-    public ResponseEntity<Region> insertRegion(@RequestBody String regionName) {
-    	System.out.println("Saved.");
-        Region savedRegion = regionService.insertRegion(regionName);
+    public ResponseEntity<Region> insertRegion(@RequestBody RegionDto regionDto) {
+    	Region updatedRegion=new Region(regionDto.getRegionName(),regionDto.getDirectoriate());
+    	Region savedRegion = regionService.insertRegion(updatedRegion);
+    	System.out.println(savedRegion);
         return ResponseEntity.ok(savedRegion);
     }
     

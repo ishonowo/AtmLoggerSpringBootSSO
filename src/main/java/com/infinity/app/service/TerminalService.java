@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.infinity.app.dto.TerminalWithNames;
 import com.infinity.app.model.Terminal;
@@ -24,6 +25,7 @@ public class TerminalService {
 		return terminalRepo.save(terminal);
 	}
 
+	@Transactional(readOnly = true)
 	public List<TerminalWithNames> findAllTerminalsWithNames() {
         return terminalRepo.findAllTerminalsWithNames()
             .stream()

@@ -28,6 +28,7 @@ public interface BranchRepo extends JpaRepository<BranchInfo, Long>{
 	}
 	
 	@Procedure(procedureName  = "FindAllBranchesWithNames")
+	@Transactional(readOnly = true)
 		public List<BranchProjection> findAllBranchesWithNames();
 	
 	/*@Procedure(procedureName  = "ExistsBySolId")

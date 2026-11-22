@@ -72,7 +72,7 @@ public class AtmIssue {
 	@NotNull
 	private String contact;
 
-	@Email
+	//@Email
 	@NotNull
 	private String branchEmail;
 

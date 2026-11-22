@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.infinity.app.dto.RegionDto;
 import com.infinity.app.model.Region;
 //import com.infinity.app.model.Region;
 import com.infinity.app.repo.RegionRepo;
@@ -17,15 +18,9 @@ public class RegionService {
 	public RegionService(RegionRepo regionRepo) {
 		this.regionRepo=regionRepo;
 	}    
-    
-	/*public boolean isRegionFound(long regionId) {
-        return regionRepo.existsById(regionId);
-    }*/
 	
-	public Region insertRegion(String regionName) {
-		Region region = new Region();
-        region.setRegionName(regionName);
-        return regionRepo.save(region);
+	public Region insertRegion(Region region) {
+		return regionRepo.save(region);
     }
 	
 	public List<Region> getAllRegions() {

@@ -1,6 +1,5 @@
 package com.infinity.app.dto;
 
-import jakarta.persistence.Column;
 
 public class AtmFaultObj {
 
