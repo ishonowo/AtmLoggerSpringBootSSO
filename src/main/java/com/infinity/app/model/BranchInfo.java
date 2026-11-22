@@ -11,6 +11,8 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+import java.util.Objects;
+
 import org.springframework.context.annotation.Lazy;
 import org.springframework.web.bind.annotation.CrossOrigin;
 
@@ -23,7 +25,6 @@ public class BranchInfo {
 	@Id
 	@Column(name="id")
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
-	//@SequenceGenerator(name = "branchInfo", schema="dbo", sequenceName = "sq_branchInfo", allocationSize = 1)
 	private Long id;
 	
 	@NotNull
@@ -32,8 +33,7 @@ public class BranchInfo {
 	private String solId;
 	
 	@NotNull
-	@Email
-	@Column(name="branch_email")
+	@Column(name="branch_email", length = 500)
 	private String branchEmail;
 	
 	@NotNull
@@ -47,6 +47,17 @@ public class BranchInfo {
 	@NotNull
 	@Column(name="region_id")
 	private Long regionId;
+
+
+	@NotNull
+	@Column(name="state")
+	private String state;
+	
+	@NotNull
+	@Column(name="area")
+	private String area;
+	
+	public BranchInfo(){}
 
 	public Long getId() {
 		return id;
@@ -69,7 +80,7 @@ public class BranchInfo {
 	}
 
 	public void setBranchEmail(String branchEmail) {
-		this.branchEmail = branchEmail.toLowerCase();
+		this.branchEmail = branchEmail;
 	}
 
 	public String getPhysicalAddress() {
@@ -85,7 +96,7 @@ public class BranchInfo {
 	}
 
 	public void setBranchName(String branchName) {
-		this.branchName = branchName.toUpperCase();
+		this.branchName = branchName;
 	}
 
 	public Long getRegionId() {
@@ -96,32 +107,75 @@ public class BranchInfo {
 		this.regionId = regionId;
 	}
 
+	public String getState() {
+		return state;
+	}
+
+	public void setState(String state) {
+		this.state = state;
+	}
+
+	public String getArea() {
+		return area;
+	}
+
+	public void setArea(String area) {
+		this.area = area;
+	}
+
+	public BranchInfo(Long id, @NotNull @Size(min = 3, max = 3) String solId, @NotNull String branchEmail,
+			@NotNull String physicalAddress, @NotNull String branchName, @NotNull Long regionId, @NotNull String state,
+			@NotNull String area) {
+		super();
+		this.id = id;
+		this.solId = solId;
+		this.branchEmail = branchEmail;
+		this.physicalAddress = physicalAddress;
+		this.branchName = branchName;
+		this.regionId = regionId;
+		this.state = state;
+		this.area = area;
+	}
+
+	public BranchInfo(@NotNull @Size(min = 3, max = 3) String solId, @NotNull String branchEmail,
+			@NotNull String physicalAddress, @NotNull String branchName, @NotNull Long regionId, @NotNull String state,
+			@NotNull String area) {
+		super();
+		this.solId = solId;
+		this.branchEmail = branchEmail;
+		this.physicalAddress = physicalAddress;
+		this.branchName = branchName;
+		this.regionId = regionId;
+		this.state = state;
+		this.area = area;
+	}
+
 	@Override
 	public String toString() {
 		return "BranchInfo [id=" + id + ", solId=" + solId + ", branchEmail=" + branchEmail + ", physicalAddress="
-				+ physicalAddress + ", branchName=" + branchName + ", regionId=" + regionId + "]";
+				+ physicalAddress + ", branchName=" + branchName + ", regionId=" + regionId + ", state=" + state
+				+ ", area=" + area + "]";
 	}
 
-	public BranchInfo(Long id, @NotNull @Size(min = 3, max = 3) String solId, @NotNull @Email String branchEmail,
-			@NotNull String physicalAddress, @NotNull String branchName, @NotNull Long regionId) {
-		this.id = id;
-		this.solId = solId;
-		this.branchEmail = branchEmail.toLowerCase();
-		this.physicalAddress = physicalAddress;
-		this.branchName = branchName.toUpperCase();
-		this.regionId = regionId;
+	@Override
+	public int hashCode() {
+		return Objects.hash(area, branchEmail, branchName, id, physicalAddress, regionId, solId, state);
 	}
 
-	public BranchInfo(@NotNull @Size(min = 3, max = 3) String solId, @NotNull @Email String branchEmail,
-			@NotNull String physicalAddress, @NotNull String branchName, @NotNull Long regionId) {
-		this.solId = solId;
-		this.branchEmail = branchEmail.toLowerCase();
-		this.physicalAddress = physicalAddress;
-		this.branchName = branchName.toUpperCase();
-		this.regionId = regionId;
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		BranchInfo other = (BranchInfo) obj;
+		return Objects.equals(area, other.area) && Objects.equals(branchEmail, other.branchEmail)
+				&& Objects.equals(branchName, other.branchName) && Objects.equals(id, other.id)
+				&& Objects.equals(physicalAddress, other.physicalAddress) && Objects.equals(regionId, other.regionId)
+				&& Objects.equals(solId, other.solId) && Objects.equals(state, other.state);
 	}
-
-	public BranchInfo(){}
 	
 	
 }

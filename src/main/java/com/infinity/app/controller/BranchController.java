@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.infinity.app.dto.BranchWithName;
-import com.infinity.app.dto.TerminalWithNames;
+//import com.infinity.app.dto.TerminalWithNames;
 import com.infinity.app.model.BranchInfo;
-import com.infinity.app.model.Terminal;
+//import com.infinity.app.model.Terminal;
 import com.infinity.app.service.BranchService;
 
 @RestController

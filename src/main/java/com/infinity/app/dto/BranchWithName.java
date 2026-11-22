@@ -15,6 +15,10 @@ public class BranchWithName {
 	private String physicalAddress;
 	
 	private String solId;
+	
+	private String state;
+	
+	private String area;
 
 	
 	public Long getId() {
@@ -73,19 +77,28 @@ public class BranchWithName {
 		this.solId = solId;
 	}
 
-	public BranchWithName(Long id, Long regionId, String regionName, String branchEmail, String branchName,
-			String physicalAddress, String solId) {
-		this.id = id;
-		this.regionId = regionId;
-		this.regionName = regionName;
-		this.branchEmail = branchEmail;
-		this.branchName = branchName;
-		this.physicalAddress = physicalAddress;
-		this.solId = solId;
+	
+	
+	public String getState() {
+		return state;
 	}
 
+	public void setState(String state) {
+		this.state = state;
+	}
+
+	public String getArea() {
+		return area;
+	}
+
+	public void setArea(String area) {
+		this.area = area;
+	}
+
+
+
 	public BranchWithName(Long regionId, String regionName, String branchEmail, String branchName,
-			String physicalAddress, String solId) {
+			String physicalAddress, String solId, String state, String area) {
 		super();
 		this.regionId = regionId;
 		this.regionName = regionName;
@@ -93,16 +106,34 @@ public class BranchWithName {
 		this.branchName = branchName;
 		this.physicalAddress = physicalAddress;
 		this.solId = solId;
+		this.state = state;
+		this.area = area;
+	}
+
+	public BranchWithName(Long id, Long regionId, String regionName, String branchEmail, String branchName,
+			String physicalAddress, String solId, String state, String area) {
+		super();
+		this.id = id;
+		this.regionId = regionId;
+		this.regionName = regionName;
+		this.branchEmail = branchEmail;
+		this.branchName = branchName;
+		this.physicalAddress = physicalAddress;
+		this.solId = solId;
+		this.state = state;
+		this.area = area;
 	}
 
 	public BranchWithName() {}
 
 	@Override
 	public String toString() {
-		return "BranchWithNames [id=" + id + ", regionId=" + regionId + ", regionName=" + regionName + ", branchEmail="
+		return "BranchWithName [id=" + id + ", regionId=" + regionId + ", regionName=" + regionName + ", branchEmail="
 				+ branchEmail + ", branchName=" + branchName + ", physicalAddress=" + physicalAddress + ", solId="
-				+ solId + "]";
+				+ solId + ", state=" + state + ", area=" + area + "]";
 	}
+
+
 
 
 }

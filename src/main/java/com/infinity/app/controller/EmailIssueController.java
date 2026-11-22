@@ -10,8 +10,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.infinity.app.dto.EmailIssueMessageDto;
 import com.infinity.app.dto.ErrorResponse;
 import com.infinity.app.model.EmailIssue;
-import com.infinity.app.model.LoggedCall;
-import com.infinity.app.model.Message;
+//import com.infinity.app.model.LoggedCall;
+//import com.infinity.app.model.Message;
 import com.infinity.app.service.EmailIssueService;
 import com.infinity.app.service.LoggedCallService;
 
@@ -19,13 +19,13 @@ import jakarta.servlet.http.HttpServletRequest;
 
 import jakarta.validation.Valid;
 
-import java.net.Inet4Address;
+/*import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.Iterator;
+import java.util.Iterator;*/
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

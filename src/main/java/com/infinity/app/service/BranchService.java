@@ -41,7 +41,9 @@ public class BranchService {
 						projection.getBranchEmail(),
 						projection.getBranchName(),
 						projection.getPhysicalAddress(),
-						projection.getSolId()))
+						projection.getSolId(),
+						projection.getState(),
+						projection.getArea()))
 				.collect(Collectors.toList());
 	}
 
@@ -74,7 +76,9 @@ public class BranchService {
 			branch.setBranchName(updatedBranch.getBranchName());
 			branch.setPhysicalAddress(updatedBranch.getPhysicalAddress());
 			branch.setSolId(updatedBranch.getSolId());
-	        
+			branch.setState(updatedBranch.getState());
+			branch.setArea(updatedBranch.getArea());
+			
 			return branchRepo.save(branch);
 		
 		
