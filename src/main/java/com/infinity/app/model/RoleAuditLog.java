@@ -73,4 +73,13 @@ public class RoleAuditLog {
     public Long getRoleId() { return roleId; }
     public String getRoleName() { return roleName; }
     public String getDetail() { return detail; }
+
+	@Override
+	public String toString() {
+		return "RoleAuditLog [id=" + id + ", performedAt=" + performedAt + ", performedBy=" + performedBy + ", action="
+				+ action + ", targetUserId=" + targetUserId + ", targetLdapCn=" + targetLdapCn + ", roleId=" + roleId
+				+ ", roleName=" + roleName + ", detail=" + detail + "]";
+	}
+    
+    
 }
