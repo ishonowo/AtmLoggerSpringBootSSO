@@ -1,7 +1,9 @@
 package com.infinity.app.controller;
 
+//import java.time.LocalDateTime;
 import java.util.List;
 
+//import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 //import org.springframework.http.ResponseEntity;
 //import org.springframework.web.bind.annotation.CrossOrigin;
@@ -11,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 //import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -29,18 +32,13 @@ public class TerminalController {
     public TerminalController(TerminalService terminalService) {
     	this.terminalService=terminalService;
     }
-    // Fetch all terminals
-/*    @GetMapping
-    public ResponseEntity<List<Terminals>> getAllTerminals() {
-        List<Terminals> terminals = terminalService.getAllTerminals();
-        System.out.println(terminals);
-        return ResponseEntity.ok(terminals);
-    }*/
+
 
     // Fetch all terminals with vendor names
     @GetMapping
-    public ResponseEntity<List<TerminalWithNames>> getAllTerminalObjs() {
-        List<TerminalWithNames> newTerminals = terminalService.findAllTerminalsWithNames();
+    public ResponseEntity<List<TerminalWithNames>> getAllTerminalObjs(
+			@RequestParam(required = false) String terminalId) {
+        List<TerminalWithNames> newTerminals = terminalService.findAllTerminalsWithNames(terminalId);
         System.out.println(newTerminals);
         return ResponseEntity.ok(newTerminals);
     }

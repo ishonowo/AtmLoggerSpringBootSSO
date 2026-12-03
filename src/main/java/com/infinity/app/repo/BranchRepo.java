@@ -23,8 +23,8 @@ public interface BranchRepo extends JpaRepository<BranchInfo, Long>{
 	    String getBranchName();
 	    String getPhysicalAddress();
 	    String getSolId();
-	    String getState();
 	    String getArea();
+	    String getState();
 	}
 	
 	@Procedure(procedureName  = "FindAllBranchesWithNames")

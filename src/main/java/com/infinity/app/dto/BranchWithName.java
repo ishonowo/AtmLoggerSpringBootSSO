@@ -16,9 +16,9 @@ public class BranchWithName {
 	
 	private String solId;
 	
-	private String state;
-	
 	private String area;
+	
+	private String state;
 
 	
 	public Long getId() {
@@ -77,6 +77,14 @@ public class BranchWithName {
 		this.solId = solId;
 	}
 
+	public String getArea() {
+		return area;
+	}
+
+	public void setArea(String area) {
+		this.area = area;
+	}
+
 	
 	
 	public String getState() {
@@ -87,18 +95,10 @@ public class BranchWithName {
 		this.state = state;
 	}
 
-	public String getArea() {
-		return area;
-	}
-
-	public void setArea(String area) {
-		this.area = area;
-	}
-
 
 
 	public BranchWithName(Long regionId, String regionName, String branchEmail, String branchName,
-			String physicalAddress, String solId, String state, String area) {
+			String physicalAddress, String solId, String area, String state) {
 		super();
 		this.regionId = regionId;
 		this.regionName = regionName;
@@ -106,12 +106,12 @@ public class BranchWithName {
 		this.branchName = branchName;
 		this.physicalAddress = physicalAddress;
 		this.solId = solId;
-		this.state = state;
 		this.area = area;
+		this.state = state;
 	}
 
 	public BranchWithName(Long id, Long regionId, String regionName, String branchEmail, String branchName,
-			String physicalAddress, String solId, String state, String area) {
+			String physicalAddress, String solId, String area, String state) {
 		super();
 		this.id = id;
 		this.regionId = regionId;
@@ -120,8 +120,8 @@ public class BranchWithName {
 		this.branchName = branchName;
 		this.physicalAddress = physicalAddress;
 		this.solId = solId;
-		this.state = state;
 		this.area = area;
+		this.state = state;
 	}
 
 	public BranchWithName() {}
@@ -130,7 +130,7 @@ public class BranchWithName {
 	public String toString() {
 		return "BranchWithName [id=" + id + ", regionId=" + regionId + ", regionName=" + regionName + ", branchEmail="
 				+ branchEmail + ", branchName=" + branchName + ", physicalAddress=" + physicalAddress + ", solId="
-				+ solId + ", state=" + state + ", area=" + area + "]";
+				+ solId + ", area=" + area + ", state=" + state + "]";
 	}
 
 

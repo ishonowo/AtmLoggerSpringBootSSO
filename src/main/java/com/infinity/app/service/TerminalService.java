@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.infinity.app.dto.TerminalWithNames;
 import com.infinity.app.model.Terminal;
 import com.infinity.app.repo.TerminalRepo;
+import com.infinity.app.repo.TerminalRepo.TerminalProjection;
 
 import jakarta.persistence.EntityNotFoundException;
 
@@ -24,19 +25,27 @@ public class TerminalService {
 	public Terminal insertTerminal(Terminal terminal) {
 		return terminalRepo.save(terminal);
 	}
+	
+	private TerminalWithNames toDto(TerminalProjection t) {
+		TerminalWithNames dto = new TerminalWithNames(
+				t.getVendorId(),
+                t.getVendorName(),
+                t.getId(),
+                t.getTerminalId(),
+                t.getAtmName(),
+                t.getOffsite());
+		return dto;
+	}
 
 	@Transactional(readOnly = true)
-	public List<TerminalWithNames> findAllTerminalsWithNames() {
-        return terminalRepo.findAllTerminalsWithNames()
-            .stream()
-            .map(projection -> new TerminalWithNames(
-                projection.getVendorId(),
-                projection.getVendorName(),
-                projection.getId(),
-                projection.getTerminalId(),
-                projection.getAtmName(),
-                projection.getOffsite()
-                ))
+	public List<TerminalWithNames> findAllTerminalsWithNames(String terminalId) {
+		final String term = terminalId == null ? "" : terminalId.trim();
+		
+		return terminalRepo.findAllTerminalsWithNames().stream()
+             .filter(p -> term.isEmpty()
+                    || (p.getTerminalId() != null
+                        && p.getTerminalId().contains(term)))
+            .map(this::toDto)
             .collect(Collectors.toList());
     }
 
@@ -52,8 +61,6 @@ public class TerminalService {
 		return terminalRepo.save(terminal);
 	}
 	
-	/*public List<TerminalObjects> getAllTerminalObjects(){
-		return terminalObjectRepo.findAllTerminalObjects();
-	}*/
+
 
 }

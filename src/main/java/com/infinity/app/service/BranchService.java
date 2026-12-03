@@ -1,5 +1,6 @@
 package com.infinity.app.service;
 
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -31,9 +32,16 @@ public class BranchService {
 	}
 	
 	@Transactional(readOnly = true)
-	public List<BranchWithName> findAllBranchesWithNames(){
+	public List<BranchWithName> findAllBranchesWithNames(String solId, String branchName,String branchAddress, String area, String state){
+		
 		return branchRepo.findAllBranchesWithNames()
 				.stream()
+				.filter(p -> matches(p.getSolId(), solId))
+	            .filter(p -> matches(p.getBranchName(), branchName))
+	            .filter(p -> matches(p.getPhysicalAddress(), branchAddress))
+	            .filter(p -> matches(p.getArea(), area))
+	            .filter(p -> matches(p.getState(), state))
+	            //.map(this::toDto)
 				.map(projection -> new BranchWithName(
 						projection.getId(),
 						projection.getRegionId(),
@@ -42,11 +50,17 @@ public class BranchService {
 						projection.getBranchName(),
 						projection.getPhysicalAddress(),
 						projection.getSolId(),
-						projection.getState(),
-						projection.getArea()))
+						projection.getArea(),
+						projection.getState()))
 				.collect(Collectors.toList());
 	}
 
+	/** True when the filter is empty, or the value contains it (case-insensitive). */
+	private static boolean matches(String value, String filter) {
+	    if (filter == null || filter.isBlank()) return true;
+	    return value != null
+	            && value.toUpperCase().contains(filter.trim().toUpperCase());
+	}
 	
 	@Transactional(readOnly = true)
     public Boolean findSol(String solId) {
